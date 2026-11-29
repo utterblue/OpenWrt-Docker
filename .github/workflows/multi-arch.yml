@@ -55,7 +55,7 @@ jobs:
           username: utterblueme
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Generate variables
+      - name:  variables
         id: env
         run: |
           set -euo pipefail
@@ -72,7 +72,7 @@ jobs:
           rm -rf "$GITHUB_WORKSPACE/files/etc/opkg"
           cat > "$GITHUB_WORKSPACE/Dockerfile" <<'EOF'
           FROM scratch
-          COPY *.tar.gz /
+          ADD *.tar.gz /
           EOF
           cat > "$GITHUB_WORKSPACE/config/mini-packages.config" <<'EOF'
           bash
